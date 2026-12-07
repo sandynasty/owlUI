@@ -37,16 +37,15 @@
 .dash-export {display:inline-flex;align-items:center;gap:var(--space-2);}
 .dashboard .dash-export {background:var(--dash-blue);color:var(--on-accent);border-color:transparent;}
 .dash-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--dash-gap);}
-.dash-panel {min-width:0;padding:clamp(1rem,2vw,1.8rem);border-radius:var(--radius-card);background:var(--surface);}
+.dash-panel {min-width:0;padding:clamp(1rem,2vw,1.8rem);border-radius:var(--radius-card);background:var(--card-surface);}
 .dash-metric {
   display:grid;
   gap:var(--space-2);
   --tone:var(--dash-blue);
-  --card-tint:var(--tone);
   container-type:inline-size;
   isolation:isolate;
   position:relative;
-  background-color:var(--surface);
+  background-color:var(--card-surface);
 }
 .dash-metric.teal {--tone:var(--dash-green);}
 .dash-metric.amber {--tone:var(--dash-warning);}
@@ -111,46 +110,137 @@
 
 .dash-metric, .dash-panel, .dash-status, .dash-segments, .dash-export { corner-shape: squircle; }
 
-/* Two light sources meet near the lower edge of dashboard display cards. */
-.dash-metric::before,
-.dash-metric::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  border-radius:inherit;
-  corner-shape:inherit;
-}
-.dash-metric::before {
-  background:
-    radial-gradient(ellipse at 78% 115%, color-mix(in srgb,var(--card-tint) 42%,transparent),transparent 65%),
-    radial-gradient(ellipse at 12% 115%, color-mix(in srgb,var(--owl-sky) 66%,transparent),transparent 59%);
-  opacity:.66;
-}
-.dash-metric::after {
-  background:
-    radial-gradient(ellipse at 45% 112%, color-mix(in srgb,var(--card-tint) 56%,transparent),transparent 71%),
-    radial-gradient(ellipse at 100% 86%, color-mix(in srgb,var(--owl-sky) 54%,transparent),transparent 58%);
-  opacity:0;
-  transition:opacity 260ms var(--ease);
-}
-@media (hover:hover) {
-  .dash-metric:hover::after {opacity:1;}
-}
-@media (prefers-reduced-motion:reduce) {
-  .dash-metric::after {transition:none;}
-}
-html[data-transparency="reduced"] .dash-metric::before,
-html[data-transparency="reduced"] .dash-metric::after {display:none;}
-@media (prefers-reduced-transparency:reduce), (forced-colors:active) {
-  .dash-metric::before,.dash-metric::after {display:none;}
-}
-
 .dash-donut-total > p {
   font-family:var(--font-display-number);
   font-weight:750;
   font-size:1.25rem;
   letter-spacing:-.035em;
 }
-html[data-theme="dark"] .dash-metric::before {opacity:.82;}
+
+
+/* Flat edge-lit glass from the supplied reference. Only the primary metric emits light. */
+[data-astryx-theme] .dash-metric--lit { box-shadow:none; }
+.dash-metric--lit {
+  --g-blur:48px;
+  --g-op:.44;
+  --g-glow:1;
+  --g-grain:.8;
+  --lc:var(--owl-blue);
+  --lc2:var(--owl-sky);
+  --lc3:var(--owl-action-blue);
+  --cS:var(--owl-blue);
+  --c3S:var(--owl-sky);
+  --grain-blend:soft-light;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.edge-lit-glass {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  isolation:isolate;
+  pointer-events:none;
+  border-radius:inherit;
+  corner-shape:inherit;
+  background:rgb(17 17 20 / .9);
+}
+:root[data-theme="light"] .edge-lit-glass {
+  background:linear-gradient(180deg,#fff 0%,#fcfcfb 55%,#f7f7f5 100%);
+  --grain-blend:overlay;
+}
+.edge-lit-light {
+  position: absolute; left: -12%; right: -12%;
+  bottom: -40%; height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--lc2) 0%, var(--lc) 42%, color-mix(in oklab, var(--lc) 55%, transparent) 68%, transparent 100%);
+  opacity: calc(.95 * var(--g-glow));
+  translate: 0 0; scale: 1;
+  transition: translate .9s cubic-bezier(.2,.8,.2,1), scale .9s cubic-bezier(.2,.8,.2,1), opacity .5s;
+}
+.edge-lit-light--secondary {
+  left: 34%; right: -34%; bottom: -30%; height: 64%;
+  background: radial-gradient(closest-side, var(--lc3) 0%, color-mix(in oklab, var(--lc3) 55%, transparent) 55%, transparent 100%);
+  opacity: calc(.75 * var(--g-glow));
+  animation: owl-edge-drift 5.5s ease-in-out infinite alternate paused;
+}
+:root[data-theme="light"] .edge-lit-light {
+  left: -24%; right: -2%; bottom: -48%; height: 96%;
+  background: radial-gradient(closest-side, var(--cS) 0%, color-mix(in oklab, var(--cS) 78%, transparent) 30%, color-mix(in oklab, var(--c3S) 38%, transparent) 62%, transparent 100%);
+  opacity: var(--g-glow);
+}
+:root[data-theme="light"] .edge-lit-light--secondary {
+  left: 28%; right: -42%; bottom: -40%; height: 82%;
+  background: radial-gradient(closest-side, var(--c3S) 0%, color-mix(in oklab, var(--c3S) 45%, transparent) 50%, transparent 100%);
+  opacity: calc(.85 * var(--g-glow));
+}
+
+.dash-metric--lit:hover .edge-lit-light:not(.edge-lit-light--secondary), .dash-metric--lit:focus-within .edge-lit-light:not(.edge-lit-light--secondary) { translate: 0 -20%; scale: 1.22; }
+.dash-metric--lit:hover .edge-lit-light--secondary, .dash-metric--lit:focus-within .edge-lit-light--secondary { animation-play-state: running; opacity: calc(.95 * var(--g-glow)); }
+@keyframes owl-edge-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  35%  { transform: translate(-48%, -26%) scale(1.25); }
+  70%  { transform: translate(-82%, -6%) scale(.95); }
+  100% { transform: translate(-30%, -40%) scale(1.15); }
+}
+
+/* press: surge + burst from the pointer */
+
+.edge-lit-frost {
+  position: absolute; inset: 0;
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--g-blur)) saturate(1.4);
+  background: linear-gradient(180deg,
+      rgb(26 26 30 / calc(var(--g-op) + .45)) 0%,
+      rgb(26 26 30 / calc(var(--g-op) + .2)) 40%,
+      rgb(26 26 30 / var(--g-op)) 70%,
+      rgb(26 26 30 / calc(var(--g-op) * .35)) 100%);
+}
+:root[data-theme="light"] .edge-lit-frost {
+  background: linear-gradient(180deg,
+      rgb(255 255 255 / calc(var(--g-op) + .6)) 0%,
+      rgb(255 255 255 / calc(var(--g-op) + .3)) 42%,
+      rgb(255 255 255 / calc(var(--g-op) * .5)) 72%,
+      rgb(255 255 255 / 0) 100%);
+}
+
+/* film grain */
+.edge-lit-grain {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--noise); background-size: 180px 180px;
+  mix-blend-mode: var(--grain-blend);
+  opacity: var(--g-grain);
+}
+
+
+:root[data-theme="dark"] .dash-metric--lit .dash-metric-detail {
+  color:var(--owl-white);
+}
+[data-astryx-theme] .dash-metric--anchor {
+  background:light-dark(var(--owl-asphalt),var(--owl-smudged-blue));
+  color:var(--owl-white);
+}
+.dash-metric--anchor :is(p, .dash-metric-detail) { color:inherit; }
+.dash-metric--anchor .dash-icon {
+  color:inherit;
+  background:color-mix(in srgb,currentColor 12%,transparent);
+}
+@media (prefers-reduced-motion:reduce) {
+  .edge-lit-light { transition:none; animation:none; }
+  .dash-metric--lit:hover .edge-lit-light,
+  .dash-metric--lit:focus-within .edge-lit-light { translate:none; scale:none; }
+}
+html[data-transparency="reduced"] .edge-lit-glass { display:none; }
+html[data-transparency="reduced"][data-theme="dark"] .dash-metric--lit .dash-metric-detail { color:var(--muted); }
+@media (prefers-reduced-transparency:reduce), (forced-colors:active) {
+  .edge-lit-glass { display:none; }
+}
+
+.edge-lit-burst {
+  position:absolute;
+  width:45%;
+  aspect-ratio:1;
+  translate:-50% -50%;
+  opacity:0;
+  border-radius:50%;
+  background:radial-gradient(closest-side,var(--lc2),transparent);
+}

@@ -43,8 +43,28 @@ const shortDate = iso => dateLabel.format(new Date(iso));
 const sum = (rows,key) => rows.reduce((total,row) => total + row[key], 0);
 const options = (values, empty) => [{value:'all',label:empty}, ...values.map(value => ({value,label:value}))];
 
-function Metric({label,value,detail,icon:Icon,tone}) {
-  return <Card className={'dash-metric dash-panel ' + tone}>
+function playEdgeBurst(event) {
+  if (event.button !== 0 || document.documentElement.dataset.transparency === 'reduced' ||
+      matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active)').matches) return;
+  const burst = event.currentTarget.querySelector('.edge-lit-burst');
+  const frame = event.currentTarget.getBoundingClientRect();
+  burst.getAnimations().forEach(animation => animation.cancel());
+  burst.style.left = (event.clientX - frame.left) + 'px';
+  burst.style.top = (event.clientY - frame.top) + 'px';
+  burst.animate([{scale: .2, opacity: .85}, {scale: 5, opacity: 0}], {
+    duration: 850, easing: 'cubic-bezier(.2,.7,.2,1)',
+  });
+}
+
+function Metric({label,value,detail,icon:Icon,tone,appearance}) {
+  return <Card className={['dash-metric', 'dash-panel', tone, appearance && 'dash-metric--' + appearance].filter(Boolean).join(' ')} onPointerDown={appearance === 'lit' ? playEdgeBurst : undefined}>
+    {appearance === 'lit' && <span className="edge-lit-glass" aria-hidden="true">
+      <span className="edge-lit-light" />
+      <span className="edge-lit-light edge-lit-light--secondary" />
+      <span className="edge-lit-burst" />
+      <span className="edge-lit-frost" />
+      <span className="edge-lit-grain" />
+    </span>}
     <span className="dash-icon"><Icon size={20} aria-hidden="true" /></span>
     <p>{label}</p>
     <strong>{value}</strong>
@@ -127,10 +147,10 @@ export function Dashboard({announce}) {
         </div>
       </header>
       <div className="dash-metrics">
-        <Metric tone="violet" icon={Wallet} label="Collected revenue" value={money(revenue)} detail="Paid transactions"/>
+        <Metric appearance="lit" tone="violet" icon={Wallet} label="Collected revenue" value={money(revenue)} detail="Paid transactions"/>
         <Metric tone="teal" icon={BadgeCheck} label="Paid orders" value={integer(orders)} detail={paid.length + ' settled batches'}/>
         <Metric tone="amber" icon={CreditCard} label="Pending payments" value={money(sum(pending,'amount'))} detail={pending.length + ' unsettled batches'}/>
-        <Metric tone="violet" icon={ArrowUpRight} label="Average paid order" value={money(orders ? revenue/orders : 0)} detail="Revenue per paid order"/>
+        <Metric appearance="anchor" tone="violet" icon={ArrowUpRight} label="Average paid order" value={money(orders ? revenue/orders : 0)} detail="Revenue per paid order"/>
       </div>
       <div className="dash-charts">
         <Card className="dash-panel dash-chart">

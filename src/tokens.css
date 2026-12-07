@@ -26,6 +26,10 @@
   --owl-rooftop: #3c5576;
   --owl-asphalt: #1c222a;
   --owl-black: #1c222a;
+  --owl-dark-canvas: #161c25;
+  --owl-dark-card: #252e3b;
+  --owl-dark-surface: #2e3949;
+  --owl-dark-inset: #1c2531;
   --owl-sky: #b2e0ff;
   --owl-blue: #086ffb;
   --owl-action-blue: #045293;
@@ -41,10 +45,10 @@
 }
 
 [data-astryx-theme="neutral"] {
-  --color-background-body: light-dark(var(--owl-light), var(--owl-black));
-  --color-background-surface: light-dark(var(--owl-white), var(--owl-asphalt));
-  --color-background-card: light-dark(var(--owl-white), var(--owl-asphalt));
-  --color-background-popover: light-dark(var(--owl-white), var(--owl-asphalt));
+  --color-background-body: light-dark(var(--owl-light), var(--owl-dark-canvas));
+  --color-background-surface: light-dark(var(--owl-white), var(--owl-dark-surface));
+  --color-background-card: light-dark(var(--owl-white), var(--owl-dark-card));
+  --color-background-popover: light-dark(var(--owl-white), var(--owl-dark-surface));
   --color-background-muted: light-dark(var(--owl-light), var(--owl-rooftop));
   --color-text-primary: light-dark(var(--owl-black), var(--owl-white));
   --color-text-secondary: light-dark(var(--owl-rooftop), var(--owl-blue-grey));

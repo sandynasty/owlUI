@@ -284,7 +284,7 @@ body { margin: 0; font: var(--type-body)/1.5 var(--font-system); background: var
   padding: clamp(var(--space-4), 4vw, var(--space-12));
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: var(--canvas);
+  background: light-dark(var(--canvas), var(--owl-dark-inset));
 }
 .preview-content { min-width: 0; max-width: 100%; }
 .preview-content :is(img, video) { max-width: 100%; }
