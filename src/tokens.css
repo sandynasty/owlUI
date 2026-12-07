@@ -1,0 +1,252 @@
+@font-face {
+  font-family: Doto;
+  src: url("./fonts/Doto-Variable.woff2?inline") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url("./fonts/Geist-Variable.woff2?inline") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Serif";
+  src: url("./fonts/GeistSerifVF.woff2?inline") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Reference swatches and the semantic roles shared by both component layers. */
+:root {
+  --owl-white: #ffffff;
+  --owl-light: #f7f9fa;
+  --owl-blue-grey: #a4a8ab;
+  --owl-rooftop: #3c5576;
+  --owl-asphalt: #1c222a;
+  --owl-black: #1c222a;
+  --owl-sky: #b2e0ff;
+  --owl-blue: #086ffb;
+  --owl-action-blue: #045293;
+  --owl-blue-wash: #e2f3ff;
+  --owl-smudged-blue: #082950;
+  --owl-dusty-green: #9fcda0;
+  --owl-fresh-green: #11a96a;
+  --owl-bench-green: #063f33;
+  --owl-sandstone: #faf8ed;
+  --owl-orange: #fda26c;
+  --owl-bright-red: #fe3c40;
+  --owl-deep-red: #9d232c;
+}
+
+[data-astryx-theme="neutral"] {
+  --color-background-body: light-dark(var(--owl-light), var(--owl-black));
+  --color-background-surface: light-dark(var(--owl-white), var(--owl-asphalt));
+  --color-background-card: light-dark(var(--owl-white), var(--owl-asphalt));
+  --color-background-popover: light-dark(var(--owl-white), var(--owl-asphalt));
+  --color-background-muted: light-dark(var(--owl-light), var(--owl-rooftop));
+  --color-text-primary: light-dark(var(--owl-black), var(--owl-white));
+  --color-text-secondary: light-dark(var(--owl-rooftop), var(--owl-blue-grey));
+  --color-text-disabled: light-dark(var(--owl-rooftop), var(--owl-blue-grey));
+  --color-icon-primary: light-dark(var(--owl-black), var(--owl-white));
+  --color-icon-secondary: light-dark(var(--owl-rooftop), var(--owl-blue-grey));
+  --color-icon-disabled: light-dark(var(--owl-rooftop), var(--owl-blue-grey));
+  --color-accent: light-dark(var(--owl-action-blue), var(--owl-sky));
+  --color-accent-muted: light-dark(var(--owl-sky), var(--owl-smudged-blue));
+  --color-on-accent: light-dark(var(--owl-white), var(--owl-smudged-blue));
+  --color-border: light-dark(var(--owl-light), var(--owl-rooftop));
+  --color-border-emphasized: light-dark(var(--owl-blue-grey), var(--owl-rooftop));
+  --color-border-control: light-dark(color-mix(in srgb, var(--owl-blue-grey) 54%, var(--owl-white)), color-mix(in srgb, var(--owl-blue-grey) 55%, var(--owl-asphalt)));
+  --color-skeleton: light-dark(var(--owl-light), var(--owl-rooftop));
+  --color-on-light: var(--owl-black);
+  --color-on-dark: var(--owl-white);
+  --color-success: light-dark(var(--owl-bench-green), var(--owl-dusty-green));
+  --color-warning: var(--owl-orange);
+  --color-error: light-dark(var(--owl-deep-red), var(--owl-bright-red));
+  --color-info: light-dark(var(--owl-blue), var(--owl-sky));
+  --color-success-muted: light-dark(var(--owl-dusty-green), var(--owl-bench-green));
+  --color-warning-muted: light-dark(var(--owl-sandstone), var(--owl-rooftop));
+  --color-error-muted: light-dark(var(--owl-sandstone), var(--owl-deep-red));
+  --color-info-muted: light-dark(var(--owl-blue-wash), var(--owl-smudged-blue));
+  --color-text-success: light-dark(var(--owl-bench-green), var(--owl-dusty-green));
+  --color-text-warning: light-dark(var(--owl-black), var(--owl-orange));
+  --color-text-error: light-dark(var(--owl-deep-red), var(--owl-orange));
+  --color-text-info: light-dark(var(--owl-blue), var(--owl-sky));
+  --color-on-success: light-dark(var(--owl-white), var(--owl-black));
+  --color-on-warning: var(--owl-black);
+  --color-on-error: light-dark(var(--owl-white), var(--owl-black));
+  --color-on-info: light-dark(var(--owl-white), var(--owl-smudged-blue));
+  --color-on-success-muted: light-dark(var(--owl-bench-green), var(--owl-dusty-green));
+  --color-on-warning-muted: light-dark(var(--owl-black), var(--owl-orange));
+  --color-on-error-muted: light-dark(var(--owl-deep-red), var(--owl-white));
+  --color-on-info-muted: light-dark(var(--owl-smudged-blue), var(--owl-sky));
+  --color-text-accent: var(--color-accent);
+  --color-icon-accent: var(--color-accent);
+  --color-icon-success: var(--color-text-success);
+  --color-border-success: var(--color-success);
+  --color-icon-warning: var(--color-text-warning);
+  --color-border-warning: var(--color-warning);
+  --color-icon-error: var(--color-text-error);
+  --color-border-error: var(--color-error);
+  --color-icon-info: var(--color-text-info);
+  --color-border-info: var(--color-info);
+  --color-background-red: var(--color-error-muted);
+  --color-border-red: var(--color-error);
+  --color-icon-red: var(--color-text-error);
+  --color-text-red: var(--color-text-error);
+  --color-background-pink: var(--color-error-muted);
+  --color-border-pink: var(--color-error);
+  --color-icon-pink: var(--color-text-error);
+  --color-text-pink: var(--color-text-error);
+  --color-background-orange: var(--color-warning-muted);
+  --color-border-orange: var(--color-warning);
+  --color-icon-orange: var(--color-text-warning);
+  --color-text-orange: var(--color-text-warning);
+  --color-background-yellow: var(--color-warning-muted);
+  --color-border-yellow: var(--color-warning);
+  --color-icon-yellow: var(--color-text-warning);
+  --color-text-yellow: var(--color-text-warning);
+  --color-background-green: var(--color-success-muted);
+  --color-border-green: var(--color-success);
+  --color-icon-green: var(--color-text-success);
+  --color-text-green: var(--color-text-success);
+  --color-background-teal: var(--color-success-muted);
+  --color-border-teal: var(--color-success);
+  --color-icon-teal: var(--color-text-success);
+  --color-text-teal: var(--color-text-success);
+  --color-background-blue: var(--color-info-muted);
+  --color-border-blue: var(--color-info);
+  --color-icon-blue: var(--color-text-info);
+  --color-text-blue: var(--color-text-info);
+  --color-background-cyan: var(--color-info-muted);
+  --color-border-cyan: var(--color-info);
+  --color-icon-cyan: var(--color-text-info);
+  --color-text-cyan: var(--color-text-info);
+  --color-background-purple: var(--color-info-muted);
+  --color-border-purple: var(--color-info);
+  --color-icon-purple: var(--color-text-info);
+  --color-text-purple: var(--color-text-info);
+  --color-background-gray: var(--color-background-muted);
+  --color-border-gray: var(--color-border-emphasized);
+  --color-icon-gray: var(--color-icon-secondary);
+  --color-text-gray: var(--color-text-secondary);
+  --color-syntax-comment: var(--color-text-secondary);
+  --color-syntax-constant: var(--color-text-success);
+  --color-syntax-keyword: var(--color-text-accent);
+  --color-syntax-string: var(--color-text-success);
+  --color-syntax-number: var(--color-text-info);
+  --color-syntax-function: var(--color-text-info);
+  --color-syntax-operator: var(--color-text-secondary);
+  --color-syntax-tag: var(--color-text-error);
+  --color-syntax-type: var(--color-text-info);
+  --color-syntax-attribute: var(--color-text-warning);
+  --color-syntax-property: var(--color-text-info);
+  --color-syntax-punctuation: var(--color-text-secondary);
+  --color-syntax-variable: var(--color-text-primary);
+  --color-syntax-background: var(--color-background-surface);
+}
+
+:root {
+  --font-display-number: Doto, monospace;
+  --font-display-serif: "Geist Serif", Georgia, serif;
+  --font-system: Geist, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --type-display: clamp(2.75rem, 5.35vw, 5.25rem);
+  --type-heading: clamp(2rem, 3.55vw, 3.15rem);
+  --type-body: 1.0625rem;
+  --type-title: 1.3125rem;
+  --type-label: .9375rem;
+  --type-note: .875rem;
+  --track-display: -.058em;
+  --track-heading: -.042em;
+  --track-title: -.024em;
+  --glass-blur: 24px;
+  --page-gutter: clamp(1.5rem, 5vw, 5.5rem);
+  --section-gap: clamp(3.75rem, 8vw, 6rem);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --group-gap: var(--space-6);
+  --control-height: 3.5rem;
+  --radius-control: 1.125rem;
+  --radius-card: 2rem;
+  --radius-popover: 1.375rem;
+  --popover-inset: var(--space-1);
+  --radius-popover-row: calc(var(--radius-popover) - var(--popover-inset));
+  --radius-panel: 2.375rem;
+  --motion: 180ms;
+  --ease: cubic-bezier(.2,.75,.25,1);
+}
+
+[data-astryx-theme="neutral"] {
+  --canvas: var(--color-background-body);
+  --surface: var(--color-background-surface);
+  --card-surface: var(--color-background-card);
+  --surface-muted: var(--color-background-muted);
+  --ink: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --line: var(--color-border);
+  --accent: var(--color-accent);
+  --accent-hover: color-mix(in srgb, var(--accent), var(--surface) 15%);
+  --on-accent: var(--color-on-accent);
+  --focus: var(--color-accent);
+  --danger: var(--color-text-error);
+  --danger-halo: color-mix(in srgb, var(--danger) 20%, transparent);
+  --focus-halo: color-mix(in srgb, var(--focus) 23%, transparent);
+  --input-line: var(--color-border-control);
+  --glass: color-mix(in srgb, var(--surface) 82%, transparent);
+  --glass-clear: color-mix(in srgb, var(--surface) 58%, transparent);
+  --glass-nav: color-mix(in srgb, var(--surface) 78%, transparent);
+  --glass-glint: light-dark(color-mix(in srgb, var(--owl-white) 65%, transparent), color-mix(in srgb, var(--owl-sky) 8%, transparent));
+  --glass-reflection: linear-gradient(155deg, var(--glass-glint), transparent 38%);
+  --glass-flutes: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--owl-white) 12%, transparent) 0 1px,
+    transparent 3px 7px,
+    color-mix(in srgb, var(--owl-smudged-blue) 5%, transparent) 10px,
+    transparent 12px
+  );
+  --glass-edge: color-mix(in srgb, var(--ink) 20%, transparent);
+  --shadow: 0 22px 65px rgb(0 0 0 / .17);
+  --study-base: light-dark(var(--owl-sky), var(--owl-smudged-blue));
+  --study-depth: light-dark(var(--owl-blue), var(--owl-asphalt));
+  --study-light: light-dark(var(--owl-white), var(--owl-blue-grey));
+}
+
+html[data-transparency="reduced"] {
+  --glass-blur: 0px;
+}
+:is(html[data-transparency="reduced"], html[data-transparency="reduced"] [data-astryx-theme="neutral"]) {
+  --glass: var(--surface);
+  --glass-clear: var(--surface);
+  --glass-nav: var(--surface);
+  --glass-glint: transparent;
+  --glass-flutes: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-blur: 0px; }
+  [data-astryx-theme="neutral"] {
+    --glass: var(--surface);
+    --glass-clear: var(--surface);
+    --glass-nav: var(--surface);
+    --glass-glint: transparent;
+  --glass-flutes: none;
+  }
+}
+
+
+/* Use the same native scrollbar treatment for the page and nested scrollers. */
+:root {
+  --scrollbar-thumb: light-dark(color-mix(in srgb, var(--owl-rooftop) 78%, var(--owl-blue-grey)), color-mix(in srgb, var(--owl-blue-grey) 82%, var(--owl-sky)));
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+[data-astryx-theme] :where(*) { scrollbar-width: thin; }
+@media (forced-colors: active) {
+  :root { scrollbar-color: auto; }
+}

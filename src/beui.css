@@ -1,0 +1,261 @@
+@layer beui-theme, beui-base, utilities;
+@import "tailwindcss/theme.css" layer(beui-theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./beui";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+[data-astryx-theme="neutral"] {
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --muted-foreground: var(--muted);
+  --border: var(--line);
+  --border-strong: var(--input-line);
+  --accent-foreground: var(--on-accent);
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--ink);
+  --destructive: var(--danger);
+  --input: var(--input-line);
+  --ring: var(--focus);
+  --glass-bg: var(--glass);
+  --glass-strong-bg: var(--glass);
+  --glass-thin-bg: var(--glass-clear);
+  --glass-border: var(--glass-edge);
+  --gradient-bg: linear-gradient(135deg, var(--surface), var(--canvas));
+  --font-ui: var(--font-system);
+  --font-head: var(--font-system);
+  --font-code: ui-monospace;
+  --success: var(--color-text-success);
+  --warning: var(--color-text-warning);
+  --neon: var(--accent);
+}
+@layer beui-base {
+  .beui-surface :where(*, *::before, *::after) { box-sizing: border-box; border: 0 solid var(--border); }
+  .beui-surface :where(button, input, textarea, select) { font: inherit; color: inherit; background: transparent; }
+  .beui-surface :where(svg, img, video) { display: block; }
+  .beui-surface :where(img, video) { max-width:100%; }
+}
+@theme inline {
+    /* Give utility colours used in the component examples the same palette. */
+
+    /* Strong easing curves shared across every component. */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --color-border: var(--border);
+    --color-border-strong: var(--border-strong);
+    --color-neon: var(--neon);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--surface-muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-code), ui-monospace, monospace;
+    --font-display: var(--font-head), var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+    --background-image-brand-bg: var(--gradient-bg);
+    --animate-marquee: marquee 30s linear infinite;
+    --animate-marquee-vertical: marquee-vertical 30s linear infinite;
+    --animate-shine-sweep: shine-sweep 5s var(--ease-in-out) infinite;
+    --animate-shimmer: shimmer 2.5s linear infinite;
+    --animate-action-send: action-send 520ms var(--ease-out) both;
+    --animate-action-copy: action-copy 520ms var(--ease-out) both;
+    --animate-action-download: action-download 540ms var(--ease-out) both;
+    --animate-action-archive: action-archive 520ms var(--ease-out) both;
+    --animate-action-bell: action-bell 680ms var(--ease-out) both;
+    --animate-action-settings: action-settings 720ms var(--ease-out) both;
+
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(calc(-100% - var(--gap, 1rem)));
+        }
+    }
+    @keyframes marquee-vertical {
+        from {
+            transform: translateY(0);
+        }
+        to {
+            transform: translateY(calc(-100% - var(--gap, 1rem)));
+        }
+    }
+    @keyframes shimmer {
+        from {
+            background-position: 200% 0;
+        }
+        to {
+            background-position: -200% 0;
+        }
+    }
+    /* The Pro CTA's light band: one pass across, then a rest until the next. */
+    @keyframes shine-sweep {
+        0% {
+            transform: translateX(-100%) skewX(-12deg);
+        }
+        24%,
+        100% {
+            transform: translateX(200%) skewX(-12deg);
+        }
+    }
+    @keyframes action-send {
+        0%,
+        100% {
+            transform: translate(0, 0);
+        }
+        45% {
+            transform: translate(2px, -2px);
+        }
+    }
+    @keyframes action-copy {
+        0%,
+        100% {
+            transform: translate(0, 0);
+        }
+        40% {
+            transform: translate(1.5px, -1.5px);
+        }
+        70% {
+            transform: translate(-1px, 1px);
+        }
+    }
+    @keyframes action-download {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        42% {
+            transform: translateY(2.5px);
+        }
+    }
+    @keyframes action-archive {
+        0%,
+        100% {
+            transform: scale(1);
+        }
+        45% {
+            transform: scale(0.9);
+        }
+    }
+    @keyframes action-bell {
+        0%,
+        100% {
+            transform: rotate(0deg);
+        }
+        18% {
+            transform: rotate(14deg);
+        }
+        36% {
+            transform: rotate(-12deg);
+        }
+        54% {
+            transform: rotate(8deg);
+        }
+        72% {
+            transform: rotate(-5deg);
+        }
+    }
+    @keyframes action-settings {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(90deg);
+        }
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+    .text-pretty {
+        text-wrap: pretty;
+    }
+
+    .grid-noise {
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in oklch, var(--foreground) 6%, transparent) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                color-mix(in oklch, var(--foreground) 6%, transparent) 1px,
+                transparent 1px
+            );
+        background-size: 32px 32px;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        scrollbar-width: none;
+    }
+
+    .mask-radial-fade {
+        mask-image: radial-gradient(
+            ellipse at center,
+            black 40%,
+            transparent 75%
+        );
+    }
+    .mask-b-fade {
+        mask-image: linear-gradient(to bottom, black 60%, transparent);
+    }
+
+    .glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+        border: 1px solid var(--glass-border);
+        box-shadow:
+            0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+            0 24px 60px -24px rgb(0 0 0 / 0.45);
+    }
+    .glass-strong {
+        background: var(--glass-strong-bg);
+        backdrop-filter: blur(var(--glass-blur));
+    }
+    .glass-thin {
+        background: var(--glass-thin-bg);
+        backdrop-filter: blur(var(--glass-blur));
+        /* -webkit-backdrop-filter: blur(var(--glass-blur)); */
+        border: 1px solid var(--glass-border);
+    }
+
+    .press {
+        transition: transform 120ms var(--ease-out);
+    }
+    .press:active {
+        transform: scale(0.97);
+    }
+}
+

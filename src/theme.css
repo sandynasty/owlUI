@@ -1,0 +1,180 @@
+[data-astryx-theme] {
+  --font-family-heading: var(--font-system);
+  --font-family-body: var(--font-system);
+  --text-body-size: var(--type-body);
+  --text-supporting-size: var(--type-note);
+  --radius-element: var(--radius-control);
+  --radius-container: var(--radius-card);
+  --radius-page: var(--radius-panel);
+  --radius-inner: .625rem;
+  font: var(--type-body)/1.5 var(--font-system);
+}
+html[data-astryx-theme] { font-size: 100%; }
+* { box-sizing: border-box; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, input:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.control {
+  height: auto;
+  min-height: var(--control-height);
+  border-radius: var(--radius-control);
+  padding: .7rem 1.05rem;
+  font: 500 .975rem/1.25 var(--font-system);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: background var(--motion) var(--ease);
+}
+.control:hover { background: var(--surface-muted); }
+.control.primary { color: var(--on-accent); background: var(--accent); border-color: transparent; }
+.control.primary:hover { background: var(--accent-hover); }
+.control[aria-disabled="true"], .control:disabled { opacity: .65; }
+/* The frame owns focus and validation. The actual text control keeps its native semantics. */
+.field { width: 100%; min-width: 0; }
+.field label { font: 500 var(--type-label)/1.35 var(--font-system); }
+.field-control {
+  min-height: var(--control-height);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--input-line);
+  background: var(--surface);
+  box-shadow: none;
+  transition: border-color var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
+}
+.field-control :is(input, textarea) { font: 400 1rem/1.45 var(--font-system); min-width: 0; color: var(--ink); }
+.field-control :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+.field-control :is(input, textarea):focus, .field-control:focus { outline: none; }
+.field-control:is(:focus, :focus-within) {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+.field-control:has([aria-invalid="true"]), .field-control[aria-invalid="true"] {
+  --field-focus: var(--danger);
+  --focus-halo: var(--danger-halo);
+  border-color: var(--danger);
+}
+.field .astryx-field-status {
+  background: transparent;
+  margin: .3rem 0 0;
+  padding: 0;
+  font-size: var(--type-note);
+  line-height: 1.45;
+}
+.field .astryx-field-status[data-type="error"],
+.field .astryx-field-status[data-type="error"] span { color: var(--danger); }
+@media (forced-colors: active) {
+  .field-control:is(:focus, :focus-within) { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+.work-menu, .work-dialog, .navigation-panel { border-radius: var(--radius-panel); border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.work-menu {
+  border: 0;
+  border-radius: var(--radius-popover);
+  padding: var(--popover-inset);
+  background: transparent;
+  box-shadow: none;
+}
+.astryx-popover:has(> .work-menu) {
+  border-radius: var(--radius-popover);
+  background: var(--glass-reflection), var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+}
+.work-menu [role="menuitem"] { min-height: 3rem; border-radius: var(--radius-popover-row); }
+.astryx-selector-popup {
+  border-radius: var(--radius-popover);
+  padding: var(--popover-inset);
+}
+.astryx-selector-popup :is([role="listbox"], [role="group"]):has(.astryx-selector-option-row) { padding: 0; }
+.astryx-selector-popup .astryx-selector-option-row {
+  border-radius: var(--radius-popover-row);
+  min-height: 2.75rem;
+}
+.field-control.astryx-selector :is([role="combobox"], button) { border-radius: var(--radius-control); }
+.field-control:has(:is(input, textarea, [role="combobox"]):focus) :is(input, textarea, [role="combobox"]):focus { outline: none; }
+.work-dialog, .navigation-panel { padding: 1.5rem; }
+.work-dialog p { color: var(--muted); }
+.navigation-panel, .glass-panel {
+  background: var(--glass-reflection), var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+}
+
+.navigation-panel { background: var(--glass-reflection), var(--glass-nav); }
+.navigation-panel::backdrop { background: rgb(0 0 0 / .27); }
+
+@supports (corner-shape: squircle) {
+  :is(.control, .field-control, .work-menu, .work-menu [role="menuitem"], .work-dialog, .navigation-panel, .astryx-popover, .astryx-selector-option-row) { corner-shape: squircle; }
+}
+
+/* These composite controls own the focus ring; the editable leaf only owns the caret. */
+:is(.astryx-typeahead, .astryx-tokenizer, .astryx-chat-composer, .base-typeahead-field) :is(input, textarea, [contenteditable="true"]):focus {
+  outline: none;
+  box-shadow: none;
+}
+:is(.astryx-typeahead, .astryx-tokenizer, .astryx-chat-composer, .base-typeahead-field):is(:has(input:focus), :has(textarea:focus), :has([contenteditable="true"]:focus)) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+.astryx-chat-composer { --_chat-composer-radius: var(--radius-popover); border-radius: var(--radius-popover); }
+.astryx-chat-composer [contenteditable="true"] { min-width:0; overflow-wrap:anywhere; }
+@supports (corner-shape: squircle) {
+  :is(.astryx-typeahead, .astryx-tokenizer, .astryx-chat-composer, .base-typeahead-field) { corner-shape:squircle; }
+}
+
+/* Keep the visible focus indicator on the rounded control frame. */
+[data-astryx-theme] :is(.astryx-text-input, .astryx-text-area, .astryx-number-input, .field-control) {
+  border-radius: var(--radius-control);
+  corner-shape: squircle;
+}
+[data-astryx-theme] :is(.astryx-text-input, .astryx-text-area, .astryx-number-input, .field-control):focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--field-focus, var(--focus)), 0 0 0 5px var(--focus-halo);
+}
+[data-astryx-theme] :is(.astryx-text-input, .astryx-text-area, .astryx-number-input, .field-control) :is(input, textarea):focus {
+  outline: none;
+}
+[data-astryx-theme] :is(.astryx-card, .astryx-dialog, .astryx-popover, .astryx-selector-popup, .astryx-hover-card, .astryx-button),
+.beui-surface :is(button, input, textarea, [role="dialog"], [class*="rounded-"]):not([class*="rounded-full"], input[type="radio"]) {
+  corner-shape: squircle;
+}
+@media (forced-colors: active) {
+  [data-astryx-theme] :is(.astryx-text-input, .astryx-text-area, .astryx-number-input, .field-control):focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Date and time composites own focus on the frame, including their icon. */
+[data-astryx-theme] .owl-date-time-control {
+  border-radius: var(--radius-control);
+  corner-shape: squircle;
+}
+[data-astryx-theme] .owl-date-time-control input:focus {
+  outline: none;
+  box-shadow: none;
+}
+[data-astryx-theme] .owl-date-time-control:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--focus);
+}
+@media (forced-colors: active) {
+  [data-astryx-theme] .owl-date-time-control:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Cards are separated by their surface colour and a low-elevation shadow. */
+[data-astryx-theme] :is(.astryx-card, .specimen, .dash-panel) {
+  border: 0;
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--owl-black) 3%, transparent);
+}
+@media (forced-colors: active) {
+  [data-astryx-theme] :is(.astryx-card, .specimen, .dash-panel) {
+    border: 1px solid CanvasText;
+  }
+}
